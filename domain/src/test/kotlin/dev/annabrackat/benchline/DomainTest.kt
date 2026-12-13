@@ -67,6 +67,18 @@ class DomainTest {
     }
 
     @Test
+    fun verifiedDataEntryAdvancesToInFill() {
+        val verified = sample(
+            FillStatus.DATA_ENTRY,
+            drugId = "hydroxyzine",
+            ndcVerified = true,
+            lasaAcknowledged = true,
+        )
+        val advanced = Workflow.advance(verified, Role.TECHNICIAN, hydroxyzine) as DomainResult.Ok
+        assertEquals(FillStatus.IN_FILL, advanced.value.status)
+    }
+
+    @Test
     fun countAndRoleGuardTheEndOfTheLine() {
         val short = Workflow.advance(
             sample(FillStatus.IN_FILL, quantity = 90, ndcVerified = true, countedQuantity = 89),
