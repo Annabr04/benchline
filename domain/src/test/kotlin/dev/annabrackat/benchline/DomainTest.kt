@@ -79,6 +79,18 @@ class DomainTest {
     }
 
     @Test
+    fun matchedCountInFillAdvancesToPharmacistCheck() {
+        val matched = sample(
+            FillStatus.IN_FILL,
+            quantity = 30,
+            ndcVerified = true,
+            countedQuantity = 30,
+        )
+        val advanced = Workflow.advance(matched, Role.TECHNICIAN, lisinopril) as DomainResult.Ok
+        assertEquals(FillStatus.PHARMACIST_CHECK, advanced.value.status)
+    }
+
+    @Test
     fun countAndRoleGuardTheEndOfTheLine() {
         val short = Workflow.advance(
             sample(FillStatus.IN_FILL, quantity = 90, ndcVerified = true, countedQuantity = 89),
