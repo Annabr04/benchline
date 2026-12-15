@@ -91,6 +91,18 @@ class DomainTest {
     }
 
     @Test
+    fun nullCountInFillIsRejected() {
+        val noCount = sample(
+            FillStatus.IN_FILL,
+            quantity = 30,
+            ndcVerified = true,
+        )
+        val result = Workflow.advance(noCount, Role.TECHNICIAN, lisinopril)
+        assertEquals("count", (result as DomainResult.Err).code)
+        assertEquals(FillStatus.IN_FILL, noCount.status)
+    }
+
+    @Test
     fun countAndRoleGuardTheEndOfTheLine() {
         val short = Workflow.advance(
             sample(FillStatus.IN_FILL, quantity = 90, ndcVerified = true, countedQuantity = 89),
@@ -171,4 +183,3 @@ class DomainTest {
         countedQuantity = countedQuantity,
     )
 }
-
