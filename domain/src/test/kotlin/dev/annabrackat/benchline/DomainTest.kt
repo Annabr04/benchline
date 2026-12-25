@@ -163,6 +163,14 @@ class DomainTest {
         assertEquals(1, brief.exceptions.size)
     }
 
+    @Test
+    fun flagExceptionOnReadyIsTerminal() {
+        val ready = sample(FillStatus.READY)
+        val result = Workflow.flagException(ready, ExceptionKind.INSURANCE_REJECT)
+        assertEquals("terminal", (result as DomainResult.Err).code)
+        assertEquals(FillStatus.READY, ready.status)
+    }
+
     private fun sample(
         status: FillStatus,
         drugId: String = "lisinopril",
